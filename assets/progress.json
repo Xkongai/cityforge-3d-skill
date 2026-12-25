@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "language": null,
+  "local_place_names": [],
+  "city": null,
+  "region": null,
+  "as_of": null,
+  "project_root": ".",
+  "stage": "setup",
+  "environment": {
+    "execution_location": null,
+    "verified": [],
+    "missing": [],
+    "untested": []
+  },
+  "aoi": null,
+  "origin": null,
+  "crs": null,
+  "current_candidate": null,
+  "last_working_version": null,
+  "confirmed_areas": [],
+  "protected_assets": [],
+  "open_issues": [],
+  "deferred": [],
+  "checks": {
+    "self_test": [],
+    "independent_review": [],
+    "user_acceptance": []
+  },
+  "view": {
+    "id": null,
+    "objects": [],
+    "position": null,
+    "target": null,
+    "fov": null,
+    "viewport": null,
+    "local_time": null,
+    "layers": [],
+    "quality": null,
+    "images": []
+  },
+  "feedback": {
+    "mode": "ask_each_turn",
+    "pending_question": null,
+    "choices": {},
+    "suggested_next_step": null,
+    "last_reply": null,
+    "history": []
+  },
+  "next_action": null,
+  "edition": "standard",
+  "route": {
+    "from": null,
+    "via": [],
+    "to": null,
+    "walk_tested": false
+  }
+}

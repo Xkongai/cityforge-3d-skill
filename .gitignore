@@ -1,0 +1,22 @@
+.DS_Store
+__MACOSX/
+Thumbs.db
+.env
+.env.*
+.venv/
+node_modules/
+__pycache__/
+*.log
+*.pem
+*.key
+*.p12
+*.blend
+*.glb
+*.osm.pbf
+*.tif
+
+# Local release artifacts
+/downloads/
+
+.cityforge/
+CityForge-*/

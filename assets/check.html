@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>CityForge 3D · WebGL 2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#06232a;color:#fdf7e8;font:16px/1.55 system-ui,sans-serif;display:grid;place-items:center;min-height:100svh}
+main{width:min(96%,1000px);padding:2vw 3vw}
+header,footer,section{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+b{font-weight:750;font-size:1.4rem;letter-spacing:-.04em}em{color:#ff993e;font-style:normal}
+button,select{color:inherit;background:#0e3941;font:inherit;padding:.42em .9em;border-radius:7px;border:1px solid #4e777a;cursor:pointer}
+button:hover,select:hover{background:#20565b}button:focus-visible,canvas:focus-visible,select:focus-visible{outline:3px solid #ff993e}
+figure{position:relative;margin:18px 0;background:radial-gradient(ellipse at 50% 44%,#1d5257,#0b343b 70%);border:1px solid #386065;border-radius:16px}
+canvas{display:block;width:100%;height:clamp(280px,52vh,555px);touch-action:none;cursor:grab;border-radius:inherit}
+canvas:active{cursor:grabbing}figcaption{font:12px ui-monospace,monospace;color:#abd2cd;letter-spacing:.04em;position:absolute;bottom:12px;left:14px;pointer-events:none}
+output{font-weight:650;font-size:1.14rem}output.ok{color:#8ae6c9}output.fail{color:#ffb26e}
+p{margin:.7em 0;color:#b6d3d2;font-size:.95rem}small{color:#a9c0c0}
+div{display:flex;gap:7px}small span{color:#fff2df}h1{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.22;margin:24px 0 0}
+@media(max-width:600px){main{padding:24px 12px}button,select{font-size:.88rem}section div{width:100%}div button{flex:1}canvas{height:300px}figcaption{font-size:11px}}
+</style>
+<main>
+<header><b>CityForge <em>3D</em></b><select id="lang" aria-label="Language"></select></header>
+<h1 id="heading">WebGL 2</h1>
+<figure><canvas tabindex="0" aria-describedby="help"></canvas><figcaption></figcaption></figure>
+<section><output aria-live="polite">…</output><div><button id="left">↶</button><button id="reset"></button><button id="right">↷</button></div></section>
+<p id="help"></p>
+<footer><small></small></footer>
+<noscript>Enable JavaScript to run this local test.</noscript>
+</main>
+<script>
+'use strict';
+const strings={
+ 'zh-Hans':['简体中文','这台浏览器能画出 3D 街区吗？','已绘制测试街区','未能绘制。请换浏览器或检查图形加速。','拖动街区或按左右方向键旋转。','复位','离线测试 · 虚构街区。只检查此浏览器能否绘图，未检测 Three.js、其他软件或整城性能。','向左转','向右转'],
+ 'zh-Hant':['繁體中文','這個瀏覽器能畫出 3D 街區嗎？','已繪製測試街區','無法繪製。請換個瀏覽器或檢查圖形加速。','拖曳街區或按左右方向鍵旋轉。','重設','離線測試 · 虛構街區。僅測試此瀏覽器的繪圖能力，未檢測 Three.js、其他軟體或全市效能。','向左轉','向右轉'],
+ en:['English','Can this browser draw a 3D block?','Test block rendered','Could not draw the block. Check graphics acceleration or try another browser.','Drag the model or use the left and right arrow keys to rotate.','Reset','Offline test · Fictional block. Checks only this browser. It does not test Three.js, installed software or city-scale performance.','Turn left','Turn right'],
+ ja:['日本語','このブラウザで街を3D表示できますか？','テスト用の街区を描画できました','描画できません。ブラウザを変えるか、グラフィック アクセラレーションを確認してください。','ドラッグまたは左右の矢印キーで回転します。','元に戻す','オフラインで架空の街区を描画します。Three.js、インストール済みのソフト、都市全体の表示性能は検査しません。','左に回す','右に回す'],
+ ko:['한국어','이 브라우저에서 3D 거리를 그릴 수 있나요?','테스트 장면을 그렸습니다','그리기 실패. 그래픽 가속 설정을 확인하거나 다른 브라우저를 사용하세요.','장면을 드래그하거나 좌우 방향키로 회전하세요.','초기화','가상 거리로 진행하는 오프라인 검사입니다. Three.js, 설치된 프로그램, 도시 전체의 성능은 검사하지 않습니다.','왼쪽 회전','오른쪽 회전'],
+ es:['Español','¿Puede tu navegador dibujar una manzana en 3D?','Escena de prueba dibujada','No se pudo dibujar. Revisa la aceleración gráfica o prueba otro navegador.','Arrastra la maqueta o usa las flechas izquierda y derecha para girarla.','Restablecer','Prueba sin conexión con una escena ficticia. Solo comprueba el navegador. No evalúa Three.js, otros programas ni el rendimiento de una ciudad completa.','Girar a la izquierda','Girar a la derecha'],
+ pt:['Português','Seu navegador consegue exibir um quarteirão em 3D?','Cena de teste exibida','Falha ao desenhar. Confira a aceleração gráfica ou tente outro navegador.','Arraste a maquete ou use as setas para a esquerda e para a direita.','Redefinir','Teste offline com uma cidade fictícia. Verifica apenas o navegador. Não avalia o Three.js, outros programas nem o desempenho de uma cidade inteira.','Girar à esquerda','Girar à direita'],
+ fr:['Français','Ce navigateur peut-il afficher un quartier en 3D ?','Quartier de test affiché','Échec du rendu. Vérifiez l’accélération graphique ou essayez un autre navigateur.','Faites glisser la maquette ou utilisez les flèches gauche et droite pour la faire tourner.','Réinitialiser','Test hors ligne sur un quartier fictif. Seul le rendu dans ce navigateur est vérifié. Le test ne mesure ni la présence de Three.js ou d’autres logiciels, ni les performances à l’échelle d’une ville.','Tourner à gauche','Tourner à droite']
+};
+const $=s=>document.querySelector(s), menu=$('#lang'), canvas=$('canvas'), out=$('output');
+for(const [code,s] of Object.entries(strings)) menu.add(new Option(s[0],code));
+const pref=navigator.language;
+menu.value=pref.startsWith('zh')?(/TW|HK|MO|Hant/i.test(pref)?'zh-Hant':'zh-Hans'):(Object.hasOwn(strings,pref.split('-')[0])?pref.split('-')[0]:'en');
+let ok=false;
+function translate(){
+ const t=strings[menu.value];
+ document.documentElement.lang=menu.value;
+ $('#heading').textContent=t[1];canvas.setAttribute('aria-label',t[1]);
+ out.className=ok?'ok':'fail';out.textContent='WebGL 2 · '+(ok?t[2]:t[3]);
+ $('#help').textContent=ok?t[4]:'';
+ $('#reset').textContent=t[5];$('small').textContent=t[6];
+ for(const [i,id] of ['left','right'].entries()) $( '#'+id ).setAttribute('aria-label',t[7+i]);
+ for(const b of document.querySelectorAll('button')) b.disabled=!ok;
+}
+menu.onchange=translate;
+// One triangle mesh. Each face has a different value so depth stays readable.
+const data=[];
+function box(x,y,z,w,h,d,color){
+ const p=[];
+ for(let i=0;i<8;i++) p.push([x+(i&1?w:-w)/2,y+(i&2?h:0),z+(i&4?d:-d)/2]);
+ const rgb=[16,8,0].map(n=>((color>>n)&255)/255);
+ for(const [a,b,c,e,k] of [[0,1,3,2,.71],[4,5,7,6,.86],[0,2,6,4,.79],[1,3,7,5,.63],[2,3,7,6,1],[0,1,5,4,.5]])
+  for(const i of [a,b,c,a,c,e])data.push(...p[i],...rgb.map(v=>v*k));
+}
+const cream=0xffefd4, glass=0x76b8b4, brick=0xf59d53, road=0x506971;
+box(0,-.65,0,12,.54,10,0x204a50);box(0,-.11,0,12,.1,10,0x279eaa);
+for(const side of [-1,1]){
+ box(3.65*side,-.15,0,4.7,.18,10,0xc5d0b6);
+ box(1.58*side,.03,0,.4,.06,10,cream);
+ box(3.65*side,.04,0,.58,.016,10,road);
+ for(let z=-4.7;z<5;z+=.6)box(side*3.65,.056,z,.03,.01,.28,cream);
+ for(const z of [-2.5,2.5]){
+  box(3.7*side,.04,z,4.6,.02,.55,road);
+  box(side*.89,.01,z,2.16,.09,.65,cream);
+  box(side*.89,.10,z,2.16,.03,.53,road);
+  for(const k of [-1,1])box(side*.89,.1,z+k*.3,2.16,.12,.055,brick);
+ }
+ for(let i=0;i<10;i++){
+  const z=i-4.5; if(Math.abs(z)===2.5)continue;
+  box(side*1.94,.03,z,.07,.4,.07,0x8e7254);
+  box(side*1.94,.29,z,.39,.44+(i%3)*.07,.39,i%2?0x398a67:0x68ad7b);
+ }
+ for(let i=0;i<6;i++)for(let j=0;j<2;j++){
+  const x=side*(2.81+2.1*j),z=[-4.3,-3.32,-1.4,.46,1.54,3.75][i];
+  const h=(i===2&&j===0?(side>0?4.9:3.6):.7+((i*7+j*3+side+2)%9)*.215);
+  const w=j?1.43:.96,d=i===2||i===5?1.31:.79;
+  const cl=[glass,cream,0xe3b88c,0xf8e3c3][(i+j*2+side+1)%4];
+  box(x,.03,z,w,h,d,cl);
+  for(let u=.25;u<h-.07;u+=.29)box(x,u,z,w+.012,.076,d+.012,cl===glass?0x3a7479:0x739593);
+  box(x,h+.03,z,w+.04,.08,d+.04,cream);
+  box(x,h+.11,z,w*.57,.16,d*.57,i===2?brick:0xc6c5af);
+ }
+}
+for(let i=0;i<15;i++) box(Math.sin(9*i)*.85,0,i*.65-4.6,.036,.006,.29,0x89d5ce);
+const gl=canvas.getContext('webgl2',{antialias:true,alpha:true,depth:true});
+let angle=.65,draw=()=>{};
+function setup(){
+ if(!gl)throw Error('WebGL 2');
+ const prog=gl.createProgram();
+ function shader(type,source){
+  const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);
+  if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error('shader');
+  gl.attachShader(prog,s);
+ }
+ shader(gl.VERTEX_SHADER,`#version 300 es
+ layout(location=0) in vec3 P;
+ layout(location=1) in vec3 C;
+ uniform vec2 scale;
+ uniform float a;
+ out vec3 color;
+ void main(){
+   float x=cos(a)*P.x-sin(a)*P.z;
+   float z=sin(a)*P.x+cos(a)*P.z;
+   float y=P.y-.32;
+   gl_Position=vec4(vec2(x,.8*y-.6*z)*scale,-(.6*y+.8*z)/16.,1.);
+   color=C;
+ }`);
+ shader(gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;
+ in vec3 color;
+ out vec4 frag;
+ void main(){frag=vec4(color,1.);}`);
+ gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error('link');
+ gl.useProgram(prog);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+ for(let i=0;i<2;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,12*i)}
+ gl.enable(gl.DEPTH_TEST);
+ const rot=gl.getUniformLocation(prog,'a'),sc=gl.getUniformLocation(prog,'scale');
+ draw=(verify=false)=>{
+  const w=canvas.width,h=canvas.height,k=Math.min(w/16.8,h/11.8);
+  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1f(rot,angle);gl.uniform2f(sc,2*k/w,2*k/h);
+  gl.drawArrays(gl.TRIANGLES,0,data.length/6);
+  if(verify){
+   const pixel=new Uint8Array(4);
+   gl.readPixels(w>>1,h>>1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+   ok=pixel[3]===255&&!gl.isContextLost()&&gl.getError()===gl.NO_ERROR;
+   $('figcaption').textContent=ok?w+' × '+h+' px  /  '+data.length/18+' △':'';
+   translate();
+  }
+ };
+ resize();
+}
+function resize(){
+ const dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.max(1,Math.round(canvas.clientWidth*dpr));canvas.height=Math.max(1,Math.round(canvas.clientHeight*dpr));draw(true);
+}
+function start(){try{setup()}catch{ok=false;draw=()=>{};translate()}}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ok=false;$('figcaption').textContent='';translate()});
+canvas.addEventListener('webglcontextrestored',start);
+window.addEventListener('resize',resize);
+let prev;
+canvas.onpointerdown=e=>{if(ok){canvas.setPointerCapture(e.pointerId);prev=e.clientX}};
+canvas.onpointermove=e=>{if(ok&&canvas.hasPointerCapture(e.pointerId)){angle+=(e.clientX-prev)*.01;prev=e.clientX;draw()}};
+function turn(n){angle+=n;draw()}
+$('#reset').onclick=()=>{angle=.65;draw()};
+$('#left').onclick=()=>turn(-.36);$('#right').onclick=()=>turn(.36);
+canvas.onkeydown=e=>{if(ok&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowLeft'?-.16:.16)}};
+start();
+</script>
+</html>

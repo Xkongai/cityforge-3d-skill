@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>CityForge 3D</title>
+<style>
+:root{--text:#eff8f6;--mint:#7de2c7;--edge:#ffffff20;--ink:#102733;--sub:#b8cfcf;--panel:#102735f2}
+*{box-sizing:border-box}
+html,body{height:100%}body{margin:0;overflow:hidden;background:#102735;color:var(--text);font:14px/1.45 -apple-system,system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+#scene,#scene canvas{width:100%;height:100%;position:absolute;inset:0;display:block;touch-action:none}
+button{font:inherit;border:none;color:inherit;cursor:pointer;background:transparent;padding:8px 15px;border-radius:9px;white-space:nowrap;transition:background .18s}
+button:hover,summary:hover{background:#ffffff20}
+button.active,button[aria-pressed="true"]{background:var(--mint);color:#052f31;font-weight:650}
+button:disabled{opacity:.4;cursor:default}
+.box{border:1px solid var(--edge);border-radius:15px;background:var(--panel);box-shadow:0 7px 28px #06191c20;backdrop-filter:blur(12px)}
+header{pointer-events:none;position:fixed;left:22px;right:22px;top:20px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+header>*{pointer-events:auto}
+.brand{max-width:34vw;display:flex;gap:15px;align-items:center;padding:13px 19px}
+#symbol{width:36px;min-width:30px;color:var(--mint)}
+.brand div{min-width:0}h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:25px;font-weight:650;letter-spacing:.02em;line-height:1.22;margin:3px 0}
+small,.cap{font-size:10px;color:var(--mint);font-weight:660;letter-spacing:.18em;text-transform:uppercase}
+nav,.switch{display:flex;align-items:center;padding:5px;gap:3px}
+#info{position:fixed;bottom:43px;left:22px;padding:17px 19px;width:305px}
+#info h2{font-size:21px;margin:5px 0 8px;line-height:1.25}
+#info p{font-size:13px;color:var(--sub);margin:5px 0;line-height:1.65}
+#hint{padding-top:9px;margin-top:11px;border-top:1px solid var(--edge);color:#c1d8d5;font-size:12px}
+#list{position:fixed;right:22px;bottom:43px;width:219px;padding:12px}
+summary{cursor:pointer;list-style:none;font-weight:600;padding:4px 6px;color:var(--mint);display:flex;justify-content:space-between}
+summary:after{content:'+'}details[open] summary:after{content:'−'}summary::-webkit-details-marker{display:none}
+#marks{max-height:min(35vh,272px);overflow:auto;scrollbar-width:thin;margin-top:7px}
+#marks button{display:flex;gap:10px;align-items:center;text-align:left;width:100%;padding:9px 8px}
+#marks button b{font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
+#marks button span{overflow:hidden;text-overflow:ellipsis}
+#steps{position:fixed;bottom:42px;left:50%;transform:translateX(-50%);padding:8px;align-items:center;gap:9px}
+#steps:not([hidden]){display:flex}
+#steps button{background:#fff2}
+#steps output{font-variant-numeric:tabular-nums;font-size:13px;min-width:57px}
+input[type=range]{accent-color:var(--mint);width:16vw}
+footer{position:fixed;bottom:0;left:0;right:0;background:#081e2ddd;color:#c8d9da;padding:5px 18px;display:flex;justify-content:space-between;gap:8px;font-size:11px}
+footer a{color:inherit}
+#status{position:fixed;inset:0;display:grid;place-content:center;background:#0d2230;text-align:center;padding:20px;color:var(--mint);font-size:16px;z-index:9}
+#status[hidden]{display:none}
+#status b{font-size:28px;color:white;letter-spacing:.02em;margin-bottom:10px}
+#scale{position:absolute;top:100px;right:24px;border:1px solid #bcdde244;border-radius:22px;background:#102735de;padding:7px 13px;color:#cae5e4;font-size:11px}
+@media(min-width:1000px){nav{position:absolute;left:50%;transform:translateX(-50%)}}
+@media(max-width:1130px){body.walk #info{bottom:112px}}
+@media(max-width:850px){
+ header{left:12px;right:12px;top:12px;gap:5px}
+ nav{position:absolute;top:76px;left:0;max-width:100%;overflow:auto}
+ .brand{padding:9px 12px;gap:10px;max-width:57%}
+ .brand div{min-width:0}h1{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ button{padding:7px 10px;font-size:13px}
+ #symbol{width:26px}
+ #info{left:12px;bottom:48px;width:min(70vw,265px);padding:11px 13px}
+ #info h2{font-size:17px;margin:2px 0}
+ #info p{font-size:12px;line-height:1.4}
+ #hint,#scale,footer .ver{display:none}
+ footer{font-size:10px;line-height:1.4;justify-content:center;text-align:center;padding:4px 8px}
+ #list{right:12px;bottom:48px;width:auto;padding:7px;max-width:58vw}
+ #list[open]{width:220px}
+ #steps{width:min(94vw,445px);bottom:44px;gap:7px}
+ #steps input{min-width:45px;flex:1}
+ summary{font-size:12px;gap:6px}
+}
+@media(max-width:500px){#info{width:62vw}body.walk #list{bottom:110px}body.walk #info{bottom:110px}.switch{gap:0}.switch button{padding:7px 9px}.cap{font-size:9px}.brand small{letter-spacing:.12em}}
+@media(max-width:500px){
+ header{display:grid;grid-template-columns:minmax(0,1fr) auto}
+ .brand{max-width:100%;min-width:0}
+ .switch button{padding:7px 8px}
+}
+@media(max-width:360px){#symbol{display:none}.brand{padding:9px 7px}.brand small{font-size:8px}}
+@media(max-height:530px){#info{display:none}#list{bottom:28px}#scale{display:none}#steps{bottom:30px}}
+</style>
+<script type="importmap">@@IMPORTS@@</script>
+</head>
+<body>
+<div id="scene"></div>
+<header>
+<section class="brand box">
+<svg viewBox="0 0 40 44" id="symbol" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M3 32V18l10-5v14m0-6V7l8-4 7 4v16m0-10 9 5v14L20 41 3 32M21 3v28M3 32l18-9 16 9"/><path d="m10 36 11-5 9 5"/></svg>
+<div><small>CityForge 3D</small><h1 id="title"></h1></div></section>
+<nav class="box" id="nav"></nav><aside class="box switch"><button id="color" aria-pressed="true"></button><button id="white" aria-pressed="false"></button><button id="reset"></button></aside>
+</header>
+<span id="scale"></span>
+<section id="info" class="box" aria-live="polite"><div class="cap" id="cap"></div><h2 id="name"></h2><p id="desc"></p><div id="hint"></div></section>
+<details class="box" id="list" open><summary id="dest"></summary><div id="marks"></div></details>
+<div id="steps" class="box" hidden><button id="back">− 20 m</button><input id="dist" aria-label="Walk distance" type="range" min="0" value="0"><output id="meter">0 m</output><button id="next">+ 20 m</button></div>
+<footer><span class="ver">CITYFORGE 3D　/　1.3.3　 STANDARD</span><span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a> · <span id="provider">OSM</span> · <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> · CC BY 4.0 · <a id="download" download="scene.json">Data ↓</a></span></footer>
+<div id="status"><b>CityForge 3D</b><span id="loading">正在构建城市 · Building city…</span></div>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+function fail(){document.getElementById('loading').textContent='请用支持 WebGL 2 的浏览器打开 · Open in a WebGL 2 browser';document.getElementById('status').hidden=false}
+window.addEventListener('error',fail);window.addEventListener('unhandledrejection',fail);
+</script>
+<script type="module">@@SCENE@@</script>
+<template>@@LICENSE@@</template>
+</body></html>
