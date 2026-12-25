@@ -19,7 +19,7 @@ INDEX = 'https://download.geofabrik.de/index-v1.json'
 THREE = 'https://registry.npmjs.org/three/-/three-0.170.0.tgz'
 CHECK = 'FQK+LEpYc0fBD+J8g6oSEyyNzjp+Q7Ks1C568WWaoMRLW+TkNNWmenWeGgJjV105Gd+p/2ql1ZcjYvNiPZBhuQ=='
 MIB = 1024*1024
-UA = {'User-Agent':'CityForge-3D-Standard/1.3 (local, single city)'}
+UA = {'User-Agent':'CityForge-3D/1.3 (local, single city)'}
 
 def fetch(args, url, filename, limit):
     cache=args.cache/'map'

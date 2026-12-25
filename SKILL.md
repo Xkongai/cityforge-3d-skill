@@ -2,11 +2,11 @@
 name: cityforge-3d
 description: "Start with one 3D district, build a whole city only on explicit request, inspect a skyline or landmark, and walk a mapped route. 默认先选城市和片区，搭建彩色街区与简化地标，实测漫游并按反馈纠错。3D 都市を作成。3D 도시 만들기."
 metadata:
-  version: "1.3.3"
+  version: "1.3.4"
   language: "zh-CN"
 ---
 
-# CityForge 3D · 标准版
+# CityForge 3D
 
 用用户语言交流。用户要搭建、漫游、扩建或修正三维城市时执行。单纯查地名或订旅行不启动。先确认用户想做的范围。
 

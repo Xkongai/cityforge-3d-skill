@@ -58,7 +58,7 @@ def build(args):
     finally:header.close()
     data.update(title=args.name.strip(),place=place['name'],country=place['cc'],lang=lang,
                 id=place['id'],origin=[place['lon'],place['lat']],region=rid,osm=url,
-                timestamp=source_time or place.get('snapshot','unknown'),built=stamp.isoformat(),version='1.3.3',
+                timestamp=source_time or place.get('snapshot','unknown'),built=stamp.isoformat(),version='1.3.4',
                 references={k:v for k,v in REFS.items() if any(b[8]==k for b in data['buildings'])})
     if not args.whole_city:
         data.update(scope='district',district=place['area'],sideMetres=args.size,
@@ -94,7 +94,7 @@ def build(args):
                         next_action='Verify overview, landmarks and path in a WebGL 2 browser. Ask for one correction.')
         (out/'progress.json').write_text(json.dumps(progress,ensure_ascii=False,indent=2),encoding='utf8')
         (out/'README.txt').write_text(
-            'CityForge 3D · Standard 1.3.3\n双击 index.html 离线打开。用支持 WebGL 2 的浏览器。无需启动服务器。\n'
+            'CityForge 3D · 1.3.4\n双击 index.html 离线打开。用支持 WebGL 2 的浏览器。无需启动服务器。\n'
             '默认彩色。右上角可切换彩色和白模。屋顶与墙面按用途和高度示意配色。\n'
             'Color is on by default. Select Color or White to compare. Colors are illustrative.\n'
             'Open index.html in a WebGL 2 browser. No server or live network required.\n'

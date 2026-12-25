@@ -44,7 +44,10 @@ function batch(group,p,col){
  if(!p.length)return;
  const m=mesh(group,buffered(p),flat(col));
  m.renderOrder=layer++;m.material.depthWrite=false;
- if(group===map)m.material.depthTest=false;
+ if(group===map){
+  m.material.depthTest=false;
+  if(!local&&pairs.has(col))atlas.push([m.material,col,pairs.get(col)]);
+ }
  return m;
 }
 function roof(rings,y,p){
@@ -53,6 +56,9 @@ function roof(rings,y,p){
  const xy=pts.flat();
  for(const face of faces)for(const i of face)vertex(p,xy[i].x,y,xy[i].y);
 }
+// Distinct regional palette for readability. Preserve street colors when zooming in.
+const atlas=[],pairs=new Map([[0x348c88,0x28637b],[0xa4b690,0x23505c],[0xbdbbb3,0x53707b],
+ [0x72976a,0x217366],[0x579fad,0x60d6de],[0xccc8bd,0x7c9a9a],[0x646a6d,0xe7dcac],[0x777b7b,0x88a8ad]]);
 const terrain=[],edge=[];
 for(const r of D.boundary){
  roof(r,0,terrain);
@@ -67,7 +73,7 @@ for(const r of D.boundary){
 batch(map,edge,0x348c88);batch(map,terrain,0xa4b690);
 const grid=new T.GridHelper(span*3,72,0x244452,0x193846);
 grid.renderOrder=-30;grid.material.depthWrite=false;grid.position.y=-span*.018;overview.add(grid);
-const water=0x669da8;
+const water=0x579fad;
 for(const [kind,color,alt] of [['u',0xbdbbb3,.07],['g',0x72976a,.11],['w',water,.16]]){
  const p=[];for(const [k,,r] of D.areas)if(k===kind)roof(r,alt,p);
  batch(map,p,color);
@@ -88,7 +94,15 @@ for(const [k,w,path,bridge] of D.roads)for(let j=1;j<path.length;j++){
 }
 batch(map,river,water);batch(map,pavement,0xccc8bd);batch(map,minor,0x777b7b);
 batch(map,axes,0x646a6d);batch(map,trails,0xebe1cb);
-overview.add(new T.LineSegments(buffered(highways),new T.LineBasicMaterial({color:0x516675,transparent:true,opacity:.55})));
+overview.add(new T.LineSegments(buffered(highways),new T.LineBasicMaterial({color:local?0x516675:0xf7d99e,transparent:true,opacity:local ? .55 : .54})));
+// Points at mapped centroids make urban clusters legible at municipal scale.
+if(!local){
+ const positions=[];
+ for(const b of D.buildings)positions.push(b[0],b[2]+1,b[1]);
+ const dots=new T.Points(buffered(positions),new T.PointsMaterial({color:0xffe2ae,size:1.38,
+  sizeAttenuation:false,transparent:true,opacity:.74,depthWrite:false}));
+ overview.add(dots);
+}
 function facade(style) {
   const METER = 1; // 假设：1 世界单位 = 1 米；若 1 单位 = 10 米则填 10
   const CFG = {
@@ -447,7 +461,11 @@ function landmark(b,i){
    const band=mesh(group,new T.TorusGeometry(.405+j*.015,.043,8,70),paint([0x386375,0xa1c4c4,0xf9f3df][j]),0,(.21+j*.3)*h,0);
    band.rotation.x=Math.PI/2;band.scale.set(w,d,h*4);
   }
-  cube(w*.44,.4,d*.42,0,2,0,0x409962);
+  const canopy=mesh(group,new T.RingGeometry(.326,.466,64),paint(0xd9e3e1),0,h*.94,0);
+  canopy.rotation.x=-Math.PI/2;canopy.scale.set(w,d,1);
+  for(let j=0;j<9;j++)cube(w*.048,.4,d*.42,(j-4)*w*.048,2,0,j%2?0x5f9e63:0x50945a);
+  const midfield=mesh(group,new T.RingGeometry(w*.032,w*.035,32),paint(0xe0e9d5),0,2.65,0);
+  midfield.rotation.x=-Math.PI/2;
   for(const k of [-1,1]){
    cube(w*.004,.2,d*.42,k*w*.22,2.45,0,0xd8ead8);
    cube(w*.44,.2,d*.004,0,2.45,k*d*.21,0xd8ead8);
@@ -459,9 +477,14 @@ function landmark(b,i){
    mesh(group,new T.TubeGeometry(new T.CatmullRomCurve3(arc),42,w*.011,8,false),paint(0xe44835));
   }
  }else if(mark==='spire'){
-  cube(w*.87,26,d*.9,0,0,0,0xe0d9c6);
+  cube(w*.87,26,d*.9,0,0,0,0xcac4af);
+  cube(w*.88,2,d*.91,0,25,0,0xf3eee2);
   for(const [y,dh,f,off] of [[26,128,.53,0],[154,126,.47,3],[280,74,.38,6],[354,36,.29,9]]){
-   cube(w*f,dh,d*f,off,y,0,0x598396);
+   cube(w*f,dh,d*f,off,y,0,0x47667e);
+   // Simple bands suggest the scale of the floors, not surveyed cladding.
+   const bands=Math.floor(dh/5);
+   for(let j=1;j<bands;j++)cube(w*f+.45,.82,d*f+.45,off,y+j*dh/bands,0,0x91aaba);
+   for(const side of [-1,1])cube(1.8,dh,d*f+1.1,off+side*(w*f*.5-.75),y,0,0x8fa6ae);
    cube(w*f+1,3,d*f+1,off,y+dh-3,0,0xc4d4ce);
   }
   mesh(group,new T.CylinderGeometry(.48,2.4,h-390,8),paint(0xe3dfcc),9,(h+390)/2,0);
@@ -546,10 +569,16 @@ function updateSun(d){
  light.shadow.needsUpdate=true;
  groundShade.position.set(x,.03,z);groundShade.scale.setScalar(3.2*radius);
 }
+let regionalView=null;
 function draw(){
  const d=active===3?100:cam.position.distanceTo(ctrl.target);
  overview.visible=local?active===0||d>span*1.7:d>Math.min(span*.57,32000);
 
+ const regional=overview.visible&&!local;
+ if(regional!==regionalView){
+  for(const [m,base,alt] of atlas)m.color.set(regional?alt:base);
+  regionalView=regional;
+ }
  track.visible=active===2||active===3;updateSun(d);
  scene.background=new T.Color(overview.visible?0x102937:0xc6d9e5);
  scene.fog=overview.visible?null:new T.FogExp2(0xc6d9e5,.51/Math.max(active===3?1500:2800,d*1.68));
@@ -610,6 +639,22 @@ function view(mode,i=-1){
   const ratio=Math.min(1.55,cam.aspect),k=Math.max((right-left)/ratio,(bottom-top)*.86)*1.76;
   target.z+=Math.min(k*.049,(bottom-top)*.10);
   off=new T.Vector3(.17,.86,.49).multiplyScalar(k);
+  if(!local&&D.source!=='window'){
+   // Fit the real boundary in the available viewport, including long north-south cities.
+   const wide=cam.aspect>1.22;
+   const turn=wide&&bottom-top>(right-left)*1.25?1.16:.19;
+   const forward=new T.Vector3(Math.sin(turn),wide?1.16:2.4,Math.cos(turn)).normalize();
+   const across=new T.Vector3(forward.z,0,-forward.x).normalize();
+   const up=new T.Vector3().crossVectors(forward,across);
+   const tan=Math.tan(cam.fov*Math.PI/360);
+   let range=1;
+   for(const rings of D.boundary)for(const point of rings[0]){
+    const v=vec(point).sub(target);
+    range=Math.max(range,v.dot(forward)+Math.max(Math.abs(v.dot(across))/(cam.aspect*.84),
+     Math.abs(v.dot(up))/.78)/tan);
+   }
+   off=forward.multiplyScalar(range);
+  }
   if(local){
    card(tr('01　/　片区预览','01　/　District'),D.label,
      tr('边长约 ','Approx. ')+Math.round(span)+tr(' 米 · 仅含选定片区。楼高与材质含估算。',' m across. Heights and finishes include estimates.'));
@@ -617,7 +662,7 @@ function view(mode,i=-1){
   const bounded=D.source!=='window';
   card(bounded?tr('01　/　市域概览','01　/　Regional overview'):tr('01　/　局部预览','01　/　Local preview'),
      bounded?(D.label||D.title):tr('仅中心约 14 公里见方','14 km central window only'),
-     tr('展示 ','Showing ')+s.drawnBuildings.toLocaleString()+tr(' 条建筑与构件。颜色、楼高含估算。',' building parts. Colors and heights include estimates.'));
+     tr('显示 ','Showing ')+s.drawnBuildings.toLocaleString()+tr(' 条建筑与构件。亮点表示建筑分布，青色表示水系。',' building parts. Dots mark buildings, cyan shows water.'));
   }
  }else if(mode===1){
   off=new T.Vector3(-2800,7000,8400).multiplyScalar(Math.min(1,Math.max(.2,span/22000))*(innerWidth<640?1.33:1));
