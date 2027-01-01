@@ -52,16 +52,31 @@ Esta vista aérea mostra o centro de Nanquim no modo de cidade inteira. Abra o m
 
 Experimente Xinjiekou, em Nanquim, em uma área de 1,6 × 1,6 km. A primeira geração exige internet. A página pronta funciona offline.
 
-1. Extraia o ZIP por completo.
-2. Entregue a um agente capaz de baixar online, gravar arquivos, rodar comandos e abrir navegador para ler `SKILL.md` e `references/automatic.md`.
-3. Informe a cidade. Comece por um bairro. O tamanho do mapa regional só é verificado se você pedir a cidade inteira. Um local específico inclui apenas os arredores.
+### Copie esta mensagem e envie ao seu agente
+
+Use um agente que possa baixar arquivos, gravá-los no computador, executar comandos e abrir o navegador. O próprio agente baixa o ZIP.
 
 ~~~text
-Leia `SKILL.md` e `references/automatic.md` e verifique o ambiente. Ofereça um bairro (recomendado), a cidade inteira ou um local específico. Se eu disser só a cidade, sugira um bairro e espere minha escolha. Use `--whole-city` apenas se eu pedir explicitamente e verifique antes o tamanho do download. Teste a página offline e pergunte o que mudar.
+Baixe e instale a Skill CityForge 3D para mim.
+
+Repositório oficial no GitHub
+https://github.com/Xkongai/cityforge-3d-skill
+
+Na seção Releases, baixe o pacote da versão estável mais recente da Skill, confira a soma de verificação e instale o pacote.
+
+Leia todo o arquivo SKILL.md e os guias relacionados. Siga o fluxo da Skill para verificar meu ambiente, instalar as dependências que faltam e me orientar passo a passo na criação da minha própria cidade em 3D.
+
+Se este aplicativo não permitir a instalação direta da Skill, descompacte o pacote em uma pasta de trabalho local e siga as instruções que estão nela.
+
+Comece agora e cuide do download e da instalação. Quando tudo estiver pronto, pergunte qual cidade quero construir.
 ~~~
+
+Informe a cidade. Comece por um bairro. O tamanho do mapa regional só é verificado se você pedir a cidade inteira. Um local específico inclui apenas os arredores.
 
 <details>
 <summary><b>Execução manual</b></summary>
+
+Extraia o ZIP por completo.
 
 Crie uma pasta de trabalho fora do diretório de instalação. Substitua `SKILL_DIR` pelo caminho absoluto e rode com Python 3.12 (`py -3.12` no Windows). Primeira execução exige internet.
 

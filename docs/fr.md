@@ -52,16 +52,31 @@ Cette vue aérienne montre le centre de Nankin en mode ville entière. Ouvrez la
 
 Essayez le quartier de Xinjiekou à Nankin sur 1,6 × 1,6 km. La première génération nécessite une connexion. La page fonctionne ensuite hors ligne.
 
-1. Décompressez entièrement le ZIP.
-2. Confiez-le à un agent pouvant télécharger en ligne, écrire des fichiers, exécuter des commandes et ouvrir un navigateur pour lire `SKILL.md` et `references/automatic.md`.
-3. Indiquez la ville. Commencez par un quartier. La taille de la carte régionale est vérifiée uniquement sur demande de la ville entière. Un lieu précis couvre seulement les environs.
+### Copiez ce message dans votre agent IA
+
+Choisissez un agent capable de télécharger et d’enregistrer des fichiers sur votre ordinateur, d’exécuter des commandes et d’ouvrir un navigateur. Il téléchargera le ZIP pour vous.
 
 ~~~text
-Lis `SKILL.md` et `references/automatic.md` et vérifie mon environnement. Propose un quartier (conseillé), la ville entière ou les environs d’un lieu précis. Si je donne seulement une ville, suggère un quartier et attends mon choix. Utilise `--whole-city` uniquement sur demande explicite et vérifie d’abord la taille du téléchargement. Teste la page hors ligne et demande-moi quoi modifier.
+Télécharge et installe la Skill CityForge 3D pour moi.
+
+Dépôt GitHub officiel
+https://github.com/Xkongai/cityforge-3d-skill
+
+Dans la rubrique Releases, récupère le paquet de la dernière version stable de la Skill. Vérifie sa somme de contrôle avant de l’installer.
+
+Lis intégralement SKILL.md et les guides associés. Suis les étapes prévues par la Skill pour vérifier mon environnement, installer les dépendances manquantes et me guider dans la création de ma propre ville en 3D.
+
+Si ce client ne permet pas d’installer la Skill directement, décompresse le paquet dans un dossier de travail local et suis les instructions qu’il contient.
+
+Commence maintenant et prends en charge le téléchargement et l’installation. Quand tout est prêt, demande-moi quelle ville je souhaite construire.
 ~~~
+
+Indiquez la ville. Commencez par un quartier. La taille de la carte régionale est vérifiée uniquement sur demande de la ville entière. Un lieu précis couvre seulement les environs.
 
 <details>
 <summary><b>Exécution manuelle</b></summary>
+
+Décompressez entièrement le ZIP.
 
 Créez un dossier de travail hors du dossier d'installation. Remplacez `SKILL_DIR` par son chemin absolu et lancez Python 3.12 (`py -3.12` sous Windows). Internet est requis au premier lancement.
 

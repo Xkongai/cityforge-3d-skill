@@ -52,16 +52,31 @@ La vista aérea muestra el centro de Nankín en el modo de ciudad completa. Abre
 
 Prueba con Xinjiekou, en Nankín, una zona de 1,6 × 1,6 km. La primera ejecución requiere conexión. La página generada funciona sin internet.
 
-1. Descomprime el ZIP por completo.
-2. Entrégalo a un agente que pueda descargar en línea, escribir archivos, ejecutar comandos y abrir el navegador; pídele leer `SKILL.md` y `references/automatic.md`.
-3. Indica la ciudad. Empieza por un barrio. Solo se comprueba el tamaño del mapa regional si pides la ciudad completa. Un lugar concreto abarca solo los alrededores.
+### Copia este mensaje y envíaselo a tu agente
+
+Usa un agente que pueda descargar archivos, escribir en tu equipo, ejecutar comandos y abrir el navegador. El agente descargará el ZIP por ti.
 
 ~~~text
-Lee `SKILL.md` y `references/automatic.md` y comprueba el entorno. Ofrece un barrio (recomendado), la ciudad completa o un lugar concreto. Si solo digo la ciudad, sugiere un barrio y espera mi elección. Usa `--whole-city` solo si lo pido expresamente y comprueba primero el tamaño de la descarga. Prueba la página sin conexión y pregunta qué cambiar.
+Descarga e instala la Skill CityForge 3D por mí.
+
+Repositorio oficial de GitHub
+https://github.com/Xkongai/cityforge-3d-skill
+
+Descarga el paquete de la Skill desde la última versión estable de la sección Releases, verifica la suma de comprobación e instálalo.
+
+Lee SKILL.md y las guías relacionadas de principio a fin. Sigue el procedimiento de la Skill para comprobar mi entorno, instalar las dependencias que falten y guiarme paso a paso en la creación de mi propia ciudad en 3D.
+
+Si este cliente no permite instalar la Skill, descomprime el paquete en una carpeta de trabajo local y sigue las instrucciones que contiene.
+
+Empieza ahora y encárgate de la descarga y la instalación. Cuando esté todo listo, pregúntame qué ciudad quiero construir.
 ~~~
+
+Indica la ciudad. Empieza por un barrio. Solo se comprueba el tamaño del mapa regional si pides la ciudad completa. Un lugar concreto abarca solo los alrededores.
 
 <details>
 <summary><b>Ejecución manual</b></summary>
+
+Descomprime el ZIP por completo.
 
 Crea una carpeta aparte fuera del directorio de instalación. Sustituye `SKILL_DIR` por su ruta absoluta y ejecuta con Python 3.12 (`py -3.12` en Windows). Primera ejecución con Internet.
 

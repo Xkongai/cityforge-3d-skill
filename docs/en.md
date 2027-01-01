@@ -52,16 +52,31 @@ This in-app panorama shows central Nanjing in whole-city mode. Open the middle m
 
 Try Xinjiekou in Nanjing first, a 1.6 × 1.6 km district. The first build needs an internet connection. Open the finished page offline.
 
-1. Fully extract the ZIP.
-2. Give it to an agent that can download online, write files, run commands, and open a browser. Ask it to read `SKILL.md` and `references/automatic.md`.
-3. Name a city first. A district is recommended. Only an explicit whole-city request triggers a regional map check. A specific place stays local.
+### Copy this prompt into your AI agent
+
+Use an agent that can download files, write to your computer, run commands and open a browser. It can download the ZIP for you.
 
 ~~~text
-Read `SKILL.md` and `references/automatic.md`. Check my setup. Offer a district first, the whole city or the area around a landmark. If I only name a city, suggest a local district and wait for my choice. Use `--whole-city` only on explicit request. Check the download size first. Test the result offline and ask what to change.
+Please download and install the CityForge 3D Skill for me.
+
+Official GitHub repository
+https://github.com/Xkongai/cityforge-3d-skill
+
+Under Releases, download the Skill package for the latest stable version, verify its checksum and install it.
+
+Read SKILL.md and the related guides in full. Follow the Skill’s workflow to check my setup, install any missing dependencies and guide me through building my own 3D city.
+
+If this client doesn’t support Skill installation, extract the package into a local workspace and follow the instructions there.
+
+Start now. Handle the installation yourself and ask me which city I’d like to build once you’re ready.
 ~~~
+
+Name a city first. A district is recommended. Only an explicit whole-city request triggers a regional map check. A specific place stays local.
 
 <details>
 <summary><b>Run Manually</b></summary>
+
+Fully extract the ZIP.
 
 Create a separate working folder outside the install directory. Replace `SKILL_DIR` with the absolute path to the extracted cityforge-3d folder and run with Python 3.12 (`py -3.12` on Windows). First run requires internet.
 
