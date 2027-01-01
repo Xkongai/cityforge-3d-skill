@@ -5,8 +5,9 @@ from urllib.parse import urlencode
 from xml.etree import ElementTree
 from sources import fetch, norm
 
-# OpenStreetMap contributors, ODbL. Station/intersection and Confucius Temple area.
+# OpenStreetMap contributors, ODbL. Station, temple and tower footprint centroid.
 PRESETS={
+ '紫峰大厦':(32.0628785,118.7777925,'https://www.openstreetmap.org/way/1567789358'),
  '新街口':(32.0435852,118.7789021,'https://www.openstreetmap.org/node/9164163247'),
  '夫子庙':(32.0216367,118.7837804,'https://www.openstreetmap.org/way/590937998'),
 }
@@ -18,13 +19,15 @@ def locate(args, place):
         raise ValueError('请给出具体片区。仅当用户明确要求整座城市时使用 --whole-city。')
     if not area or len(area)>100 or any(ord(c)<32 for c in area):
         raise ValueError('Provide a public district or landmark name.')
+    preset=area.removesuffix('周边').removesuffix('附近').removesuffix('片区')
+    if preset.casefold()=='zifeng tower':preset='紫峰大厦'
     if args.center is not None:
         lat,lon=args.center
         source=args.center_source or 'User-supplied WGS84 center'
         if args.center_source and not re.fullmatch(r'https://[^\s<>?#@]+',source):
             raise ValueError('Use a public HTTPS reference without query parameters or credentials.')
-    elif place['id']==1799962 and area.removesuffix('片区') in PRESETS:
-        lat,lon,source=PRESETS[area.removesuffix('片区')]
+    elif place['id']==1799962 and preset in PRESETS:
+        lat,lon,source=PRESETS[preset]
     else:
         raise ValueError('请先核对该城市地标的 WGS84 坐标，使用 --center 纬度 经度。不会下载全城地图。')
     if not(-84<=lat<=84 and -179.8<=lon<=179.8):

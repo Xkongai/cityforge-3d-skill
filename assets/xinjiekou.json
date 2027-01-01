@@ -1,0 +1,140 @@
+{
+  "items": [
+    {
+      "ids": [
+        "w187714512"
+      ],
+      "name": "德基广场二期塔楼",
+      "wall": "#6f9fb0",
+      "roof": "#8fa3aa",
+      "facade": "curtain",
+      "basis": "外观示意，色值按参考图估计。照片为蓝绿色玻璃幕墙，深浅玻璃交错。",
+      "sources": [
+        "https://www.skyscrapercenter.com/nanjing/deji-plaza/433/",
+        "https://commons.wikimedia.org/wiki/Category:Deji_Plaza"
+      ]
+    },
+    {
+      "ids": [
+        "w155883032",
+        "w147223223"
+      ],
+      "name": "德基广场商场",
+      "wall": "#c9c3b8",
+      "roof": "#a9a8a3",
+      "facade": "mall",
+      "basis": "外观示意，色值按参考图估计。照片为浅灰米色石材大面。",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/Category:Deji_Plaza"
+      ]
+    },
+    {
+      "ids": [
+        "w1513382606"
+      ],
+      "name": "金陵饭店亚太商务楼",
+      "wall": "#eeece6",
+      "roof": "#c9c8c3",
+      "facade": "weave",
+      "top": "crown",
+      "basis": "外观示意，色值按参考图估计。照片为白色外墙，长短方窗逐层错开，四角实墙，顶部留深色开口。",
+      "sources": [
+        "https://zh.wikipedia.org/wiki/南京摩天大楼列表",
+        "https://commons.wikimedia.org/wiki/Category:Jinling_Hotel"
+      ]
+    },
+    {
+      "ids": [
+        "w780464497"
+      ],
+      "name": "金陵饭店主楼",
+      "wall": "#efece3",
+      "roof": "#c9c6bd",
+      "facade": "grid",
+      "top": "crown",
+      "basis": "外观示意，色值按参考图估计。照片为白色外墙、深凹方窗、两侧实墙。",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Jinling_Hotel",
+        "https://commons.wikimedia.org/wiki/Category:Jinling_Hotel"
+      ]
+    },
+    {
+      "ids": [
+        "w155882996"
+      ],
+      "name": "南京新百塔楼",
+      "wall": "#b3c9cc",
+      "roof": "#a9b7b9",
+      "facade": "curtain",
+      "basis": "外观示意，色值按参考图估计。照片为浅青灰色玻璃幕墙。",
+      "sources": [
+        "https://zh.wikipedia.org/wiki/南京摩天大楼列表",
+        "https://commons.wikimedia.org/wiki/File:XinBai_nanjing.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "w155883007"
+      ],
+      "name": "南京新百商场",
+      "wall": "#c4b39c",
+      "roof": "#a8a196",
+      "facade": "mall",
+      "basis": "外观示意，色值按参考图估计。照片为米褐色石材外墙。",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:XinBai_nanjing.jpg"
+      ]
+    },
+    {
+      "ids": [
+        "r20682333"
+      ],
+      "name": "南京国际金融中心主楼",
+      "wall": "#a3927f",
+      "roof": "#8d8780",
+      "facade": "ribs",
+      "basis": "外观示意，色值按参考图估计。照片中平直一侧为棕灰色竖向石材。",
+      "sources": [
+        "https://zh.wikipedia.org/wiki/南京国际金融中心"
+      ]
+    },
+    {
+      "ids": [
+        "w780399239",
+        "w964480523",
+        "w964480524",
+        "w964480525",
+        "w964480526",
+        "w964480527",
+        "w964480528",
+        "r12967547",
+        "w1513382591"
+      ],
+      "name": "南京国际金融中心弧形部分",
+      "wall": "#a7a5a1",
+      "roof": "#8d8780",
+      "facade": "bands",
+      "basis": "外观示意，色值按参考图估计。照片中弧形一侧为横向条带玻璃，顶部圆形。",
+      "sources": [
+        "https://zh.wikipedia.org/wiki/南京国际金融中心"
+      ]
+    },
+    {
+      "ids": [
+        "w1518562430",
+        "w1518562432",
+        "w1518562433",
+        "w1518562434"
+      ],
+      "name": "商茂世纪广场",
+      "wall": "#a4b0bb",
+      "roof": "#8f979d",
+      "facade": "bands",
+      "basis": "外观示意，色值按参考图估计。高度沿用地图标注。",
+      "sources": [
+        "https://zh.wikipedia.org/wiki/南京摩天大楼列表",
+        "https://commons.wikimedia.org/wiki/File:XinBai_nanjing.jpg"
+      ]
+    }
+  ]
+}

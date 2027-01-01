@@ -1,3 +1,10 @@
+CityForge 3D • 2.0.1
+The original notice below refers to earlier material. Its reference to LICENSE
+now means LICENSES/Apache-2.0.txt. Additions are catalogued in SCOPE.md.
+Changes: Nanjing data integration, scene geometry, canopy, light, local environment reporting, documentation and attribution.
+See ATTRIBUTION.md for credits and DATA.md for independent data licences.
+
+----- Earlier notice preserved verbatim -----
 CityForge 3D
 Copyright 2026 CityForge 3D contributors
 https://github.com/Xkongai/cityforge-3d-skill

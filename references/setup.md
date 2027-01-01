@@ -40,3 +40,13 @@
 - 缺项先查原因，能修就修，修完重测。可选项不阻塞首版。若本机执行确实受限，按 [受限环境路线](delivery.md)做好能做的准备，并说明哪些检查仍需在本机完成。准备好后执行选城规则。
 
 相关工具与替代方法见[能力说明](capabilities.md)。
+
+### 可选模型检查
+
+先查 Blender 的可执行路径与版本。只在用户同意启用 Blender 后，另开一个后台进程，不能在用户的当前工程里执行。把 SKILL_DIR 换成技能目录。
+
+~~~sh
+blender --background --factory-startup --python-exit-code 1 --python "SKILL_DIR/scripts/check_blender.py"
+~~~
+
+出现 CityForge GLB OK 表示 6 × 8 × 12 米测试体完成 GLB 导出、读回和尺寸检查。只验证本机 Blender，浏览器仍需另测。缺少 Blender、插件或权限时仍可使用普通网页建造流程。
